@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,15 +28,19 @@ Route::prefix('v1')->group(function () {
 
     // Public routes (no authentication required)
     Route::prefix('auth')->group(function () {
-        // Authentication endpoints will be added in Step 3
-        // POST /api/v1/auth/register
-        // POST /api/v1/auth/login
-        // POST /api/v1/auth/logout
-        // POST /api/v1/auth/refresh
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login']);
     });
 
     // Protected routes (authentication required)
     Route::middleware(['auth:sanctum'])->group(function () {
+
+        // Auth endpoints that require authentication
+        Route::prefix('auth')->group(function () {
+            Route::post('/logout', [AuthController::class, 'logout']);
+            Route::post('/refresh', [AuthController::class, 'refresh']);
+            Route::get('/me', [AuthController::class, 'me']);
+        });
 
         // Organization management routes
         Route::prefix('organizations')->group(function () {
