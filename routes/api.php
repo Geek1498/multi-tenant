@@ -16,6 +16,15 @@ use Illuminate\Support\Facades\Route;
 // API Version 1
 Route::prefix('v1')->group(function () {
 
+    // Health check endpoint (for testing)
+    Route::get('/health', function () {
+        return response()->json([
+            'status' => 'ok',
+            'message' => 'BizCore API is running',
+            'version' => '1.0.0',
+        ]);
+    });
+
     // Public routes (no authentication required)
     Route::prefix('auth')->group(function () {
         // Authentication endpoints will be added in Step 3
@@ -38,8 +47,8 @@ Route::prefix('v1')->group(function () {
         });
 
         // Tenant-scoped routes (require active organization context)
-        // Tenancy middleware will be added in Step 2
-        Route::group([], function () {
+        // Apply tenancy middleware to enforce organization isolation
+        Route::middleware(['tenancy'])->group(function () {
 
             // Customer management
             Route::prefix('customers')->group(function () {

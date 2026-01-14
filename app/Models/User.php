@@ -4,13 +4,16 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -21,6 +24,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'current_organization_id',
     ];
 
     /**
@@ -44,5 +48,52 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Organizations this user belongs to.
+     */
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class, 'organization_users')
+            ->withPivot('role', 'is_active')
+            ->withTimestamps();
+    }
+
+    /**
+     * The current active organization for this user.
+     */
+    public function currentOrganization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class, 'current_organization_id');
+    }
+
+    /**
+     * Check if user belongs to a specific organization.
+     */
+    public function belongsToOrganization(int $organizationId): bool
+    {
+        return $this->organizations()->where('organization_id', $organizationId)->exists();
+    }
+
+    /**
+     * Get user's role in a specific organization.
+     */
+    public function roleInOrganization(int $organizationId): ?string
+    {
+        $pivot = $this->organizations()->where('organization_id', $organizationId)->first()?->pivot;
+        return $pivot?->role;
+    }
+
+    /**
+     * Switch user's current organization context.
+     */
+    public function switchOrganization(int $organizationId): bool
+    {
+        if ($this->belongsToOrganization($organizationId)) {
+            $this->update(['current_organization_id' => $organizationId]);
+            return true;
+        }
+        return false;
     }
 }
