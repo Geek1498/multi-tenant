@@ -1,0 +1,78 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "api" middleware group. Make something great!
+|
+*/
+
+// API Version 1
+Route::prefix('v1')->group(function () {
+
+    // Public routes (no authentication required)
+    Route::prefix('auth')->group(function () {
+        // Authentication endpoints will be added in Step 3
+        // POST /api/v1/auth/register
+        // POST /api/v1/auth/login
+        // POST /api/v1/auth/logout
+        // POST /api/v1/auth/refresh
+    });
+
+    // Protected routes (authentication required)
+    Route::middleware(['auth:sanctum'])->group(function () {
+
+        // Organization management routes
+        Route::prefix('organizations')->group(function () {
+            // Organization CRUD and management endpoints will be added in Step 5
+            // GET    /api/v1/organizations
+            // POST   /api/v1/organizations
+            // POST   /api/v1/organizations/switch
+            // POST   /api/v1/users/invite
+        });
+
+        // Tenant-scoped routes (require active organization context)
+        // Tenancy middleware will be added in Step 2
+        Route::group([], function () {
+
+            // Customer management
+            Route::prefix('customers')->group(function () {
+                // Endpoints will be added in Step 4
+                // GET    /api/v1/customers
+                // POST   /api/v1/customers
+                // GET    /api/v1/customers/{id}
+                // PUT    /api/v1/customers/{id}
+                // DELETE /api/v1/customers/{id}
+            });
+
+            // Product management
+            Route::prefix('products')->group(function () {
+                // Endpoints will be added in Step 4
+                // GET    /api/v1/products
+                // POST   /api/v1/products
+                // GET    /api/v1/products/{id}
+                // PUT    /api/v1/products/{id}
+                // DELETE /api/v1/products/{id}
+            });
+
+            // Invoice management
+            Route::prefix('invoices')->group(function () {
+                // Endpoints will be added in Step 4
+                // GET    /api/v1/invoices
+                // POST   /api/v1/invoices
+                // GET    /api/v1/invoices/{id}
+                // PUT    /api/v1/invoices/{id}
+                // DELETE /api/v1/invoices/{id}
+                // POST   /api/v1/invoices/{id}/send
+                // POST   /api/v1/invoices/{id}/mark-paid
+                // GET    /api/v1/invoices/{id}/pdf
+            });
+        });
+    });
+});
