@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CustomerController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -56,14 +57,7 @@ Route::prefix('v1')->group(function () {
         Route::middleware(['tenancy'])->group(function () {
 
             // Customer management
-            Route::prefix('customers')->group(function () {
-                // Endpoints will be added in Step 4
-                // GET    /api/v1/customers
-                // POST   /api/v1/customers
-                // GET    /api/v1/customers/{id}
-                // PUT    /api/v1/customers/{id}
-                // DELETE /api/v1/customers/{id}
-            });
+            Route::apiResource('customers', CustomerController::class);
 
             // Product management
             Route::prefix('products')->group(function () {
