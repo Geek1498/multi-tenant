@@ -3,7 +3,9 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\InvitationController;
+use App\Http\Controllers\Api\V1\InvoiceController;
 use App\Http\Controllers\Api\V1\OrganizationController;
+use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -67,27 +69,16 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('customers', CustomerController::class);
 
             // Product management
-            Route::prefix('products')->group(function () {
-                // Endpoints will be added in Step 4
-                // GET    /api/v1/products
-                // POST   /api/v1/products
-                // GET    /api/v1/products/{id}
-                // PUT    /api/v1/products/{id}
-                // DELETE /api/v1/products/{id}
-            });
+            Route::apiResource('products', ProductController::class);
+            Route::get('products/low-stock/alert', [ProductController::class, 'lowStock']);
+            Route::post('products/{product}/adjust-stock', [ProductController::class, 'adjustStock']);
 
             // Invoice management
-            Route::prefix('invoices')->group(function () {
-                // Endpoints will be added in Step 4
-                // GET    /api/v1/invoices
-                // POST   /api/v1/invoices
-                // GET    /api/v1/invoices/{id}
-                // PUT    /api/v1/invoices/{id}
-                // DELETE /api/v1/invoices/{id}
-                // POST   /api/v1/invoices/{id}/send
-                // POST   /api/v1/invoices/{id}/mark-paid
-                // GET    /api/v1/invoices/{id}/pdf
-            });
+            Route::apiResource('invoices', InvoiceController::class);
+            Route::post('invoices/{invoice}/send', [InvoiceController::class, 'send']);
+            Route::post('invoices/{invoice}/mark-paid', [InvoiceController::class, 'markAsPaid']);
+            Route::post('invoices/{invoice}/cancel', [InvoiceController::class, 'cancel']);
+            Route::get('invoices/{invoice}/pdf', [InvoiceController::class, 'pdf']);
         });
     });
 });

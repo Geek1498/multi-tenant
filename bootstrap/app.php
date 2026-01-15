@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'tenancy' => \Spatie\Multitenancy\Http\Middleware\NeedsTenant::class,
         ]);
+
+        // API rate limiting
+        $middleware->throttleApi('60,1'); // 60 requests per minute per user
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

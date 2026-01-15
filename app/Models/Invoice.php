@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Invoice extends Model
 {
-    use BelongsToTenant, SoftDeletes;
+    use BelongsToTenant, SoftDeletes, LogsActivity;
 
     protected $fillable = [
         'organization_id',
@@ -114,13 +116,34 @@ class Invoice extends Model
     {
         $year = date('Y');
         $month = date('m');
-        $lastInvoice = static::whereYear('created_at', $year)
-            ->whereMonth('created_at', $month)
-            ->orderBy('id', 'desc')
-            ->first();
+
+        // Get current organization for tenant scoping
+        $organizationId = Organization::current()?->id;
+
+        $query = static::whereYear('created_at', $year)
+            ->whereMonth('created_at', $month);
+
+        // Apply tenant scope if organization exists
+        if ($organizationId) {
+            $query->where('organization_id', $organizationId);
+        }
+
+        $lastInvoice = $query->orderBy('id', 'desc')->first();
 
         $sequence = $lastInvoice ? (int)substr($lastInvoice->invoice_number, -4) + 1 : 1;
 
         return sprintf('INV-%s%s-%04d', $year, $month, $sequence);
+    }
+
+    /**
+     * Configure activity log options.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly(['status', 'customer_id', 'total_amount', 'due_date'])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->setDescriptionForEvent(fn(string $eventName) => "Invoice {$eventName}");
     }
 }

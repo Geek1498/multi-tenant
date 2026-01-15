@@ -43,6 +43,12 @@ class InvitationController extends Controller
         $user = Auth::user();
         $organization = Organization::current();
 
+        if (!$organization) {
+            return response()->json([
+                'message' => 'No active organization context',
+            ], 422);
+        }
+
         // Check if user already belongs to organization
         $existingUser = User::where('email', $request->email)->first();
         if ($existingUser && $existingUser->belongsToOrganization($organization->id)) {
@@ -176,6 +182,12 @@ class InvitationController extends Controller
     public function index(): JsonResponse
     {
         $organization = Organization::current();
+
+        if (!$organization) {
+            return response()->json([
+                'message' => 'No active organization context',
+            ], 422);
+        }
 
         $invitations = Invitation::where('organization_id', $organization->id)
             ->whereNull('accepted_at')

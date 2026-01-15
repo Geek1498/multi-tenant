@@ -24,6 +24,12 @@ return [
     'tenant_finder' => \App\Multitenancy\TokenTenantFinder::class,
 
     /*
+     * Whether to apply tenant scoping in console (artisan commands).
+     * Set to true if you want tenant scope to be active during console commands.
+     */
+    'tenant_scope_in_console' => false,
+
+    /*
      * These fields are used by tenant:artisan command to match one or more tenant.
      */
     'tenant_artisan_search_fields' => [
