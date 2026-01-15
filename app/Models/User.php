@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -95,5 +96,14 @@ class User extends Authenticatable
             return true;
         }
         return false;
+    }
+
+    /**
+     * Get the team (organization) ID for Spatie Permission.
+     * This allows role/permission checks to be scoped to current organization.
+     */
+    public function getPermissionTeamId(): ?int
+    {
+        return $this->current_organization_id;
     }
 }

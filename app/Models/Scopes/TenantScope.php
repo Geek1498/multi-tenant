@@ -21,6 +21,7 @@ class TenantScope implements Scope
         }
 
         // Get the current tenant (organization)
+        /** @var Organization|null $tenant */
         $tenant = Organization::current();
 
         // If there's a current tenant, scope the query to that organization

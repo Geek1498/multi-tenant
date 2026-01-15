@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CustomerController;
+use App\Http\Controllers\Api\V1\InvitationController;
+use App\Http\Controllers\Api\V1\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -45,11 +47,16 @@ Route::prefix('v1')->group(function () {
 
         // Organization management routes
         Route::prefix('organizations')->group(function () {
-            // Organization CRUD and management endpoints will be added in Step 5
-            // GET    /api/v1/organizations
-            // POST   /api/v1/organizations
-            // POST   /api/v1/organizations/switch
-            // POST   /api/v1/users/invite
+            Route::get('/', [OrganizationController::class, 'index']);
+            Route::post('/', [OrganizationController::class, 'store']);
+            Route::post('/switch', [OrganizationController::class, 'switch']); // Dedicated switch endpoint
+        });
+
+        // User invitation routes (require tenancy)
+        Route::prefix('invitations')->middleware('tenancy')->group(function () {
+            Route::get('/', [InvitationController::class, 'index']);
+            Route::post('/send', [InvitationController::class, 'send']);
+            Route::post('/accept', [InvitationController::class, 'accept']);
         });
 
         // Tenant-scoped routes (require active organization context)

@@ -93,6 +93,9 @@ class AuthController extends Controller
             // Set this organization as the user's current organization
             $user->update(['current_organization_id' => $organization->id]);
 
+            // Assign owner role via Spatie Permission
+            $user->assignRole('owner', $organization->id);
+
             // Generate API token
             $token = $user->createToken('auth_token')->plainTextToken;
 
