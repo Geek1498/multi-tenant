@@ -21,11 +21,11 @@ class TenantScope implements Scope
         }
 
         // Get the current tenant (organization)
-        /** @var Organization|null $tenant */
         $tenant = Organization::current();
 
         // If there's a current tenant, scope the query to that organization
         if ($tenant instanceof Organization) {
+            /** @var Organization $tenant */
             $builder->where($model->getTable() . '.organization_id', $tenant->id);
         }
     }

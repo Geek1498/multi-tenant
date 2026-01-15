@@ -1,5 +1,15 @@
 <?php
 
+use Illuminate\Foundation\Testing\TestCase;
+use Tests\Traits\InteractsWithTenancy;
+
+/**
+ * @mixin TestCase
+ * @mixin InteractsWithTenancy
+ * @mixin \Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase
+ * @mixin \Illuminate\Foundation\Testing\Concerns\MakesHttpRequests
+ */
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -12,7 +22,7 @@
 */
 
 pest()->extend(Tests\TestCase::class)
- // ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
     ->in('Feature');
 
 /*

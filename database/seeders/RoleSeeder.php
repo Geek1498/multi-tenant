@@ -33,10 +33,13 @@ class RoleSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission, 'guard_name' => 'web']);
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
         }
 
-        // Note: Roles are created with organization_id (team_id) when assigned to users
-        // We don't pre-create roles here since they're organization-scoped
+        // Create base roles (organization-scoped via teams)
+        $roles = ['owner', 'admin', 'staff'];
+        foreach ($roles as $role) {
+            Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
+        }
     }
 }
