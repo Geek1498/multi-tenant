@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'tenancy' => \Spatie\Multitenancy\Http\Middleware\NeedsTenant::class,
+            'tenancy' => \App\Http\Middleware\SetTenantFromAuth::class,
         ]);
 
         // API rate limiting

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Spatie\Multitenancy\Contracts\IsTenant;
 use Spatie\Multitenancy\TenantFinder\TenantFinder;
 
+
 class TokenTenantFinder extends TenantFinder
 {
     /**
@@ -18,25 +19,24 @@ class TokenTenantFinder extends TenantFinder
      */
     public function findForRequest(Request $request): ?IsTenant
     {
-        // Get the authenticated user (via Sanctum token)
+        // Note: This finder runs early in the request lifecycle, before auth middleware.
+        // The actual tenant setting is handled by SetTenantFromAuth middleware which
+        // runs after authentication. This finder serves as a fallback for non-API contexts.
+
         $user = $request->user();
 
-        // If no authenticated user, no tenant context
         if (!$user) {
             return null;
         }
 
-        // If user has no current organization set, no tenant context
         if (!$user->current_organization_id) {
             return null;
         }
 
-        // Verify the user actually belongs to this organization
         if (!$user->belongsToOrganization($user->current_organization_id)) {
             return null;
         }
 
-        // Return the organization as the tenant
         return Organization::find($user->current_organization_id);
     }
 }

@@ -26,7 +26,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost:8000";
+        var tryItOutBaseUrl = "http://multi-tenant.test";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
@@ -233,7 +233,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>Production-grade, API-first, multi-tenant SaaS backend for managing customers, products, and invoices.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>http://multi-tenant.test</code>
 </aside>
 <pre><code>This documentation aims to provide all the information you need to work with our API.
 
@@ -263,7 +263,7 @@ The user becomes the owner of the organization and receives an authentication to
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/register" \
+    "http://multi-tenant.test/api/v1/auth/register" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -278,7 +278,7 @@ The user becomes the owner of the organization and receives an authentication to
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/register"
+    "http://multi-tenant.test/api/v1/auth/register"
 );
 
 const headers = {
@@ -496,7 +496,7 @@ the list of organizations the user belongs to.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/login" \
+    "http://multi-tenant.test/api/v1/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -508,7 +508,7 @@ the list of organizations the user belongs to.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/login"
+    "http://multi-tenant.test/api/v1/auth/login"
 );
 
 const headers = {
@@ -689,7 +689,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/logout" \
+    "http://multi-tenant.test/api/v1/auth/logout" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -697,7 +697,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/logout"
+    "http://multi-tenant.test/api/v1/auth/logout"
 );
 
 const headers = {
@@ -824,7 +824,7 @@ the session or implementing token rotation.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/refresh" \
+    "http://multi-tenant.test/api/v1/auth/refresh" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -832,7 +832,7 @@ the session or implementing token rotation.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/refresh"
+    "http://multi-tenant.test/api/v1/auth/refresh"
 );
 
 const headers = {
@@ -960,7 +960,7 @@ their organizations and current organization context.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/auth/me" \
+    --get "http://multi-tenant.test/api/v1/auth/me" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -968,7 +968,7 @@ their organizations and current organization context.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/me"
+    "http://multi-tenant.test/api/v1/auth/me"
 );
 
 const headers = {
@@ -1118,7 +1118,7 @@ Supports search and filtering.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/customers?page=1&amp;per_page=15&amp;search=John&amp;is_active=1" \
+    --get "http://multi-tenant.test/api/v1/customers?page=1&amp;per_page=15&amp;search=John&amp;is_active=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1126,7 +1126,7 @@ Supports search and filtering.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/customers"
+    "http://multi-tenant.test/api/v1/customers"
 );
 
 const params = {
@@ -1338,7 +1338,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/customers" \
+    "http://multi-tenant.test/api/v1/customers" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1359,7 +1359,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/customers"
+    "http://multi-tenant.test/api/v1/customers"
 );
 
 const headers = {
@@ -1637,7 +1637,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/customers/1" \
+    --get "http://multi-tenant.test/api/v1/customers/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1645,7 +1645,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/customers/1"
+    "http://multi-tenant.test/api/v1/customers/1"
 );
 
 const headers = {
@@ -1807,7 +1807,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/customers/1" \
+    "http://multi-tenant.test/api/v1/customers/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1828,7 +1828,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/customers/1"
+    "http://multi-tenant.test/api/v1/customers/1"
 );
 
 const headers = {
@@ -2123,7 +2123,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/customers/1" \
+    "http://multi-tenant.test/api/v1/customers/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2131,7 +2131,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/customers/1"
+    "http://multi-tenant.test/api/v1/customers/1"
 );
 
 const headers = {
@@ -2274,7 +2274,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/health" \
+    --get "http://multi-tenant.test/api/v1/health" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2282,7 +2282,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/health"
+    "http://multi-tenant.test/api/v1/health"
 );
 
 const headers = {
@@ -2310,7 +2310,7 @@ fetch(url, {
 content-type: application/json
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 59
-access-control-allow-origin: *
+vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
@@ -2423,7 +2423,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/invoices?per_page=20&amp;status=sent&amp;customer_id=5&amp;from_date=2026-01-01&amp;to_date=2026-01-31" \
+    --get "http://multi-tenant.test/api/v1/invoices?per_page=20&amp;status=sent&amp;customer_id=5&amp;from_date=2026-01-01&amp;to_date=2026-01-31" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2431,7 +2431,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices"
+    "http://multi-tenant.test/api/v1/invoices"
 );
 
 const params = {
@@ -2639,7 +2639,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invoices" \
+    "http://multi-tenant.test/api/v1/invoices" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -2658,7 +2658,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices"
+    "http://multi-tenant.test/api/v1/invoices"
 );
 
 const headers = {
@@ -2934,7 +2934,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/invoices/16" \
+    --get "http://multi-tenant.test/api/v1/invoices/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2942,7 +2942,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16"
+    "http://multi-tenant.test/api/v1/invoices/16"
 );
 
 const headers = {
@@ -3098,13 +3098,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/invoices/16" \
+    "http://multi-tenant.test/api/v1/invoices/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"customer_id\": 5,
-    \"issue_date\": \"2026-01-15T07:49:11\",
+    \"issue_date\": \"2026-01-15T09:58:47\",
     \"due_date\": \"2026-02-20\",
     \"discount_amount\": \"75.00\",
     \"notes\": \"Updated notes\",
@@ -3117,7 +3117,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16"
+    "http://multi-tenant.test/api/v1/invoices/16"
 );
 
 const headers = {
@@ -3128,7 +3128,7 @@ const headers = {
 
 let body = {
     "customer_id": 5,
-    "issue_date": "2026-01-15T07:49:11",
+    "issue_date": "2026-01-15T09:58:47",
     "due_date": "2026-02-20",
     "discount_amount": "75.00",
     "notes": "Updated notes",
@@ -3280,10 +3280,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="issue_date"                data-endpoint="PUTapi-v1-invoices--id-"
-               value="2026-01-15T07:49:11"
+               value="2026-01-15T09:58:47"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-01-15T07:49:11</code></p>
+<p>Must be a valid date. Example: <code>2026-01-15T09:58:47</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>due_date</code></b>&nbsp;&nbsp;
@@ -3409,7 +3409,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/invoices/16" \
+    "http://multi-tenant.test/api/v1/invoices/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3417,7 +3417,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16"
+    "http://multi-tenant.test/api/v1/invoices/16"
 );
 
 const headers = {
@@ -3556,7 +3556,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invoices/16/send" \
+    "http://multi-tenant.test/api/v1/invoices/16/send" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3564,7 +3564,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16/send"
+    "http://multi-tenant.test/api/v1/invoices/16/send"
 );
 
 const headers = {
@@ -3708,7 +3708,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invoices/16/mark-paid" \
+    "http://multi-tenant.test/api/v1/invoices/16/mark-paid" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3716,7 +3716,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16/mark-paid"
+    "http://multi-tenant.test/api/v1/invoices/16/mark-paid"
 );
 
 const headers = {
@@ -3860,7 +3860,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invoices/16/cancel" \
+    "http://multi-tenant.test/api/v1/invoices/16/cancel" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3868,7 +3868,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16/cancel"
+    "http://multi-tenant.test/api/v1/invoices/16/cancel"
 );
 
 const headers = {
@@ -4011,7 +4011,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/invoices/16/pdf" \
+    --get "http://multi-tenant.test/api/v1/invoices/16/pdf" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4019,7 +4019,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invoices/16/pdf"
+    "http://multi-tenant.test/api/v1/invoices/16/pdf"
 );
 
 const headers = {
@@ -4162,7 +4162,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/organizations" \
+    --get "http://multi-tenant.test/api/v1/organizations" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4170,7 +4170,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/organizations"
+    "http://multi-tenant.test/api/v1/organizations"
 );
 
 const headers = {
@@ -4305,7 +4305,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/organizations" \
+    "http://multi-tenant.test/api/v1/organizations" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4320,7 +4320,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/organizations"
+    "http://multi-tenant.test/api/v1/organizations"
 );
 
 const headers = {
@@ -4510,7 +4510,7 @@ for organization switching as specified in requirements.</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/organizations/switch" \
+    "http://multi-tenant.test/api/v1/organizations/switch" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4522,7 +4522,7 @@ for organization switching as specified in requirements.</p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/organizations/switch"
+    "http://multi-tenant.test/api/v1/organizations/switch"
 );
 
 const headers = {
@@ -4683,7 +4683,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/products?per_page=20&amp;search=Widget&amp;is_active=1&amp;low_stock=1" \
+    --get "http://multi-tenant.test/api/v1/products?per_page=20&amp;search=Widget&amp;is_active=1&amp;low_stock=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4691,7 +4691,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products"
+    "http://multi-tenant.test/api/v1/products"
 );
 
 const params = {
@@ -4905,7 +4905,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/products" \
+    "http://multi-tenant.test/api/v1/products" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4917,14 +4917,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"stock_quantity\": 100,
     \"low_stock_threshold\": 10,
     \"unit\": \"piece\",
-    \"is_active\": false
+    \"is_active\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products"
+    "http://multi-tenant.test/api/v1/products"
 );
 
 const headers = {
@@ -4941,7 +4941,7 @@ let body = {
     "stock_quantity": 100,
     "low_stock_threshold": 10,
     "unit": "piece",
-    "is_active": false
+    "is_active": true
 };
 
 fetch(url, {
@@ -5156,7 +5156,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -5174,7 +5174,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/products/16" \
+    --get "http://multi-tenant.test/api/v1/products/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5182,7 +5182,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/16"
+    "http://multi-tenant.test/api/v1/products/16"
 );
 
 const headers = {
@@ -5326,7 +5326,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/products/16" \
+    "http://multi-tenant.test/api/v1/products/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5338,14 +5338,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"stock_quantity\": 75,
     \"low_stock_threshold\": 15,
     \"unit\": \"j\",
-    \"is_active\": false
+    \"is_active\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/16"
+    "http://multi-tenant.test/api/v1/products/16"
 );
 
 const headers = {
@@ -5362,7 +5362,7 @@ let body = {
     "stock_quantity": 75,
     "low_stock_threshold": 15,
     "unit": "j",
-    "is_active": false
+    "is_active": true
 };
 
 fetch(url, {
@@ -5593,7 +5593,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -5611,7 +5611,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/products/16" \
+    "http://multi-tenant.test/api/v1/products/16" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5619,7 +5619,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/16"
+    "http://multi-tenant.test/api/v1/products/16"
 );
 
 const headers = {
@@ -5758,7 +5758,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/products/low-stock/alert" \
+    --get "http://multi-tenant.test/api/v1/products/low-stock/alert" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5766,7 +5766,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/low-stock/alert"
+    "http://multi-tenant.test/api/v1/products/low-stock/alert"
 );
 
 const headers = {
@@ -5900,7 +5900,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/products/16/adjust-stock" \
+    "http://multi-tenant.test/api/v1/products/16/adjust-stock" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5913,7 +5913,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/16/adjust-stock"
+    "http://multi-tenant.test/api/v1/products/16/adjust-stock"
 );
 
 const headers = {
@@ -6091,7 +6091,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/invitations" \
+    --get "http://multi-tenant.test/api/v1/invitations" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6099,7 +6099,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invitations"
+    "http://multi-tenant.test/api/v1/invitations"
 );
 
 const headers = {
@@ -6233,7 +6233,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invitations/send" \
+    "http://multi-tenant.test/api/v1/invitations/send" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -6246,7 +6246,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invitations/send"
+    "http://multi-tenant.test/api/v1/invitations/send"
 );
 
 const headers = {
@@ -6408,7 +6408,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/invitations/accept" \
+    "http://multi-tenant.test/api/v1/invitations/accept" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -6420,7 +6420,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/invitations/accept"
+    "http://multi-tenant.test/api/v1/invitations/accept"
 );
 
 const headers = {
